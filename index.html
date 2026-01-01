@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Delivery - Fast & Reliable Delivery Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#2E86AB',
+                        accent: '#A239CA',
+                        success: '#28A745',
+                        warning: '#FFC107'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #FF6B35 0%, #A239CA 100%);
+        }
+        .map-container {
+            height: 400px;
+            background: linear-gradient(45deg, #e0e7ff, #c7d2fe);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .driver-marker {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #FF6B35;
+            border-radius: 50%;
+            border: 2px solid white;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 107, 53, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0); }
+        }
+        .invoice-item {
+            border-left: 4px solid #FF6B35;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold gradient-bg text-transparent bg-clip-text">Click Delivery</h1>
+                    </div>
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-4">
+                            <a href="#home" class="text-gray-900 hover:text-primary px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                            <a href="#restaurants" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium">Restaurants</a>
+                            <a href="#grocery" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium">Grocery</a>
+                            <a href="#tracking" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium">Track</a>
+                            <a href="#rewards" class="text-gray-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium">Rewards</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <button onclick="showLoginModal()" class="hidden md:block bg-primary hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium mr-4">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+                    </button>
+                    <button class="bg-secondary hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        <i class="fas fa-shopping-cart mr-2"></i>Cart (0)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-5xl font-bold mb-6">Fast Delivery at Your Fingertips</h2>
+            <p class="text-xl mb-8 text-gray-100 max-w-3xl mx-auto">
+                Order from your favorite restaurants and grocery stores. Track your delivery in real-time. Earn rewards with every order.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-primary hover:bg-gray-100 px-8 py-4 rounded-xl font-bold text-lg shadow-lg transform hover:scale-105 transition">
+                    <i class="fas fa-utensils mr-3"></i>Order Food
+                </button>
+                <button class="bg-white text-primary hover:bg-gray-100 px-8 py-4 rounded-xl font-bold text-lg shadow-lg transform hover:scale-105 transition">
+                    <i class="fas fa-shopping-basket mr-3"></i>Order Groceries
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">How It Works</h3>
+                <p class="text-gray-600 text-lg">Simple, fast, and reliable delivery service</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-gray-50 rounded-xl hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-search text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">Find & Order</h4>
+                    <p class="text-gray-600">Browse restaurants and grocery stores near you</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-xl hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">Track Live</h4>
+                    <p class="text-gray-600">Real-time GPS tracking of your delivery driver</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-xl hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-gift text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">Earn Rewards</h4>
+                    <p class="text-gray-600">Points for every order, redeemable for discounts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurants & Grocery Section -->
+    <section id="restaurants" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">Partner Restaurants</h3>
+                <p class="text-gray-600">Delicious meals delivered to your door</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                    <div class="h-48 bg-gradient-to-r from-red-400 to-pink-500"></div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-semibold mb-2">Burger Palace</h4>
+                        <div class="flex items-center text-yellow-400 mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="text-gray-600 ml-2">4.7 (128)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">American • Fast Food</p>
+                        <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-orange-600 transition">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                    <div class="h-48 bg-gradient-to-r from-green-400 to-blue-500"></div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-semibold mb-2">Sushi Master</h4>
+                        <div class="flex items-center text-yellow-400 mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span class="text-gray-600 ml-2">4.9 (89)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Japanese • Sushi</p>
+                        <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-orange-600 transition">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                    <div class="h-48 bg-gradient-to-r from-purple-400 to-pink-500"></div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-semibold mb-2">Pizza Corner</h4>
+                        <div class="flex items-center text-yellow-400 mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span class="text-gray-600 ml-2">4.2 (203)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Italian • Pizza</p>
+                        <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-orange-600 transition">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                    <div class="h-48 bg-gradient-to-r from-orange-400 to-red-500"></div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-semibold mb-2">Taco Fiesta</h4>
+                        <div class="flex items-center text-yellow-400 mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="text-gray-600 ml-2">4.6 (156)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Mexican • Tacos</p>
+                        <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-orange-600 transition">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grocery Section -->
+    <section id="grocery" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">Grocery Stores</h3>
+                <p class="text-gray-600">Fresh groceries delivered in 30 minutes</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition">
+                    <h4 class="text-xl font-semibold mb-4">Fresh Market</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Fresh Produce</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Dairy & Eggs</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Meat & Seafood</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Pantry Items</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Beverages</li>
+                    </ul>
+                    <button class="mt-4 w-full bg-secondary text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                        Shop Now
+                    </button>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition">
+                    <h4 class="text-xl font-semibold mb-4">Organic Corner</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Organic Produce</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Gluten-Free</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Vegan Options</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Local Products</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Eco-Friendly</li>
+                    </ul>
+                    <button class="mt-4 w-full bg-secondary text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                        Shop Now
+                    </button>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition">
+                    <h4 class="text-xl font-semibold mb-4">Quick Stop</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Convenience Items</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Snacks & Candy</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Household Goods</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Personal Care</li>
+                        <li class="flex items-center"><i class="fas fa-check text-success mr-2"></i> Emergency Items</li>
+                    </ul>
+                    <button class="mt-4 w-full bg-secondary text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                        Shop Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Tracking Section -->
+    <section id="tracking" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">Live Delivery Tracking</h3>
+                <p class="text-gray-600">Track your order in real-time with GPS precision</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4">Your Delivery</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center p-4 bg-blue-50 rounded-lg">
+                                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white mr-4">
+                                    <i class="fas fa-motorcycle"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold">Ahmad Hassan</h5>
+                                    <p class="text-gray-600">Your driver is 2.3 km away</p>
+                                    <div class="flex items-center text-green-600 mt-1">
+                                        <i class="fas fa-circle text-green-500 mr-1"></i>
+                                        <span>Online • 5 min away</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-gray-100 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-medium">Estimated Arrival</span>
+                                    <span class="text-lg font-bold text-primary">14:35</span>
+                                </div>
+                                <div class="w-full bg-gray-300 rounded-full h-2">
+                                    <div class="bg-primary h-2 rounded-full" style="width: 65%"></div>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-1">65% of the way there</p>
+                            </div>
+                            <div class="space-y-2">
+                                <h5 class="font-semibold">Order Details</h5>
+                                <div class="flex justify-between">
+                                    <span>Burger Palace Order #12345</span>
+                                    <span class="text-primary font-bold">$24.50</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Delivery Fee</span>
+                                    <span>$3.99</span>
+                                </div>
+                                <div class="flex justify-between font-bold pt-2 border-t">
+                                    <span>Total</span>
+                                    <span class="text-primary">$28.49</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4">Live Map</h4>
+                        <div class="map-container relative">
+                            <div class="absolute top-4 right-4 bg-white p-2 rounded-lg shadow">
+                                <button class="p-1 hover:bg-gray-100 rounded">
+                                    <i class="fas fa-search-plus"></i>
+                                </button>
+                                <button class="p-1 hover:bg-gray-100 rounded ml-1">
+                                    <i class="fas fa-search-minus"></i>
+                                </button>
+                            </div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-red-500 rounded-full pulse"></div>
+                            <div class="driver-marker" style="top: 40%; left: 30%;"></div>
+                            <div class="driver-marker" style="top: 60%; left: 70%;"></div>
+                            <div class="absolute bottom-4 left-4 bg-white p-3 rounded-lg shadow">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <span class="text-sm">Your Location</span>
+                                </div>
+                                <div class="flex items-center mt-1">
+                                    <div class="w-3 h-3 bg-orange-500 rounded-full mr-2"></div>
+                                    <span class="text-sm">Delivery Driver</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rewards System (Requires Login) -->
+    <section id="rewards" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">Rewards Program</h3>
+                <p class="text-gray-600 mb-4">Earn points with every order • Redeem for discounts and free items</p>
+                <div class="bg-yellow-100 border-l-4 border-yellow-500 p-4 rounded">
+                    <div class="flex items-center">
+                        <i class="fas fa-lock text-yellow-600 text-xl mr-3"></i>
+                        <p class="text-yellow-700">Sign in to unlock your rewards dashboard and track your points</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-gray-50 rounded-xl">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-coins text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">Earn Points</h4>
+                    <p class="text-gray-600">1 point for every $1 spent</p>
+                    <p class="text-sm text-gray-500 mt-2">Bonus points for first orders and referrals</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-xl">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-gift text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">Redeem Rewards</h4>
+                    <p class="text-gray-600">25 pts = $2.50 off</p>
+                    <p class="text-sm text-gray-500 mt-2">50 pts = Free delivery</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-xl">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-crown text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">VIP Tiers</h4>
+                    <p class="text-gray-600">Bronze, Silver, Gold levels</p>
+                    <p class="text-sm text-gray-500 mt-2">More benefits as you level up</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Employee Dashboard (Clocking System) -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">Employee Dashboard</h3>
+                <p class="text-gray-600">Clock in/out and manage your schedule</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h4 class="text-xl font-semibold mb-4">Time Clock</h4>
+                    <div class="text-center mb-6">
+                        <div class="text-4xl font-bold text-primary mb-2" id="currentTime">14:35:22</div>
+                        <div class="text-gray-600">Friday, January 2, 2026</div>
+                    </div>
+                    <div class="space-y-4">
+                        <button id="clockInBtn" class="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg font-semibold transition">
+                            <i class="fas fa-clock mr-2"></i>Clock In
+                        </button>
+                        <button id="clockOutBtn" class="w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-lg font-semibold transition opacity-50" disabled>
+                            <i class="fas fa-sign-out-alt mr-2"></i>Clock Out
+                        </button>
+                    </div>
+                    <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                        <h5 class="font-semibold mb-2">This Week's Schedule</h5>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span>Monday</span>
+                                <span>8:00 AM - 4:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Tuesday</span>
+                                <span>10:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Wednesday</span>
+                                <span>8:00 AM - 4:00 PM</span>
+                            </div>
+                            <div class="flex justify-between font-bold pt-2 border-t">
+                                <span>Total Hours</span>
+                                <span>24 hours</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h4 class="text-xl font-semibold mb-4">Invoice Generator</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Order ID</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter Order ID">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Customer Name</label>
+                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Customer Name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Items Delivered</label>
+                            <div id="invoiceItems" class="space-y-2">
+                                <div class="invoice-item p-3 bg-gray-50 rounded">
+                                    <div class="flex gap-2">
+                                        <input type="text" class="flex-1 px-2 py-1 border rounded text-sm" placeholder="Item name">
+                                        <input type="number" class="w-20 px-2 py-1 border rounded text-sm" placeholder="Qty">
+                                        <input type="number" class="w-24 px-2 py-1 border rounded text-sm" placeholder="Price">
+                                        <button class="p-1 text-red-500 hover:bg-red-100 rounded">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="mt-2 text-sm text-primary hover:text-orange-600 flex items-center">
+                                <i class="fas fa-plus mr-1"></i> Add Item
+                            </button>
+                        </div>
+                        <div class="pt-4 border-t">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Subtotal</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="flex justify-between mb-2">
+                                <span>Delivery Fee</span>
+                                <span>$3.99</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-lg pt-2 border-t">
+                                <span>Total</span>
+                                <span id="total" class="text-primary">$3.99</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-primary hover:bg-orange-600 text-white py-3 rounded-lg font-semibold transition">
+                            <i class="fas fa-file-invoice mr-2"></i>Generate Invoice
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Integration Notice -->
+    <section class="py-12 bg-gradient-to-r from-green-500 to-emerald-600 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <i class="fab fa-whatsapp text-4xl mr-3"></i>
+                <h3 class="text-2xl font-bold">WhatsApp Integration</h3>
+            </div>
+            <p class="text-lg mb-4">All delivery orders are automatically sent to our WhatsApp business number for real-time communication and updates.</p>
+            <div class="bg-white text-gray-900 p-4 rounded-lg inline-block">
+                <div class="flex items-center">
+                    <i class="fab fa-whatsapp text-green-500 text-xl mr-2"></i>
+                    <span class="font-bold">WhatsApp: +961 76 955 385</span>
+                </div>
+            </div>
+            <p class="text-sm mt-2 opacity-80">Available 24/7 for order support and tracking updates</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4 gradient-bg text-transparent bg-clip-text">Click Delivery</h4>
+                    <p class="text-gray-400">Fast, reliable delivery service connecting you with the best restaurants and grocery stores.</p>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">Quick Links</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">Services</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Food Delivery</a></li>
+                        <li><a href="#" class="hover:text-white transition">Grocery Delivery</a></li>
+                        <li><a href="#" class="hover:text-white transition">Express Delivery</a></li>
+                        <li><a href="#" class="hover:text-white transition">Corporate Accounts</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">Contact</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i class="fas fa-phone mr-2"></i> +961 1 234 567</li>
+                        <li class="flex items-center"><i class="fas fa-envelope mr-2"></i> info@clickdelivery.com</li>
+                        <li class="flex items-center"><i class="fab fa-whatsapp mr-2"></i> +961 76 955 385</li>
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt mr-2"></i> Beirut, Lebanon</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 Click Delivery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Sign In</h3>
+                <button onclick="hideLoginModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form>
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Email</label>
+                    <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="your@email.com">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2">Password</label>
+                    <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="••••••••">
+                </div>
+                <button type="submit" class="w-full bg-primary hover:bg-orange-600 text-white py-3 rounded-lg font-semibold transition">
+                    Sign In
+                </button>
+                <div class="text-center mt-4">
+                    <a href="#" class="text-primary hover:text-orange-600">Forgot password?</a>
+                </div>
+                <div class="text-center mt-6">
+                    <span class="text-gray-600">Don't have an account? </span>
+                    <a href="#" class="text-primary hover:text-orange-600 font-semibold">Sign up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Current time display
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', {
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('currentTime').textContent = timeString;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Clock in/out functionality
+        document.getElementById('clockInBtn').addEventListener('click', function() {
+            this.classList.add('opacity-50');
+            this.disabled = true;
+            document.getElementById('clockOutBtn').classList.remove('opacity-50');
+            document.getElementById('clockOutBtn').disabled = false;
+            
+            // Show success message
+            alert('✓ Clock in successful! Your shift has started.');
+        });
+
+        document.getElementById('clockOutBtn').addEventListener('click', function() {
+            this.classList.add('opacity-50');
+            this.disabled = true;
+            document.getElementById('clockInBtn').classList.remove('opacity-50');
+            document.getElementById('clockInBtn').disabled = false;
+            
+            // Show success message
+            alert('✓ Clock out successful! Your shift has ended.');
+        });
+
+        // Invoice calculation
+        function calculateInvoice() {
+            let subtotal = 0;
+            const items = document.querySelectorAll('#invoiceItems .invoice-item');
+            
+            items.forEach(item => {
+                const qty = parseFloat(item.querySelector('input:nth-child(2)').value) || 0;
+                const price = parseFloat(item.querySelector('input:nth-child(3)').value) || 0;
+                subtotal += qty * price;
+            });
+            
+            document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+            const total = subtotal + 3.99; // delivery fee
+            document.getElementById('total').textContent = '$' + total.toFixed(2);
+        }
+
+        // Add invoice item
+        document.querySelector('.text-primary').addEventListener('click', function() {
+            const container = document.getElementById('invoiceItems');
+            const newItem = document.createElement('div');
+            newItem.className = 'invoice-item p-3 bg-gray-50 rounded';
+            newItem.innerHTML = `
+                <div class="flex gap-2">
+                    <input type="text" class="flex-1 px-2 py-1 border rounded text-sm" placeholder="Item name">
+                    <input type="number" class="w-20 px-2 py-1 border rounded text-sm" placeholder="Qty" oninput="calculateInvoice()">
+                    <input type="number" class="w-24 px-2 py-1 border rounded text-sm" placeholder="Price" oninput="calculateInvoice()">
+                    <button class="p-1 text-red-500 hover:bg-red-100 rounded">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+            container.appendChild(newItem);
+            newItem.querySelector('button').addEventListener('click', function() {
+                newItem.remove();
+                calculateInvoice();
+            });
+        });
+
+        // Modal functions
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        }
+
+        function hideLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideLoginModal();
+            }
+        });
+
+        // Initialize invoice calculation
+        calculateInvoice();
+    </script>
+</body>
+</html>
+
